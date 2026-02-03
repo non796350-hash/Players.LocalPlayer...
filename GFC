@@ -1,0 +1,152 @@
+-- Unnamed Da Hood Script | UI ภาษาไทย
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+
+-- ===== สถานะ =====
+local States = {
+Aimbot = false,
+Silent = false,
+Speed = false
+}
+
+-- ===== GUI =====
+local gui = Instance.new("ScreenGui", player.PlayerGui)
+gui.Name = "นนท์_DaHood_UI"
+gui.ResetOnSpawn = false
+
+local main = Instance.new("Frame", gui)
+main.Size = UDim2.new(0, 520, 0, 540)
+main.Position = UDim2.new(0.5, -260, 0.5, -270)
+main.BackgroundColor3 = Color3.fromRGB(18,18,18)
+main.BorderSizePixel = 0
+main.Active = true
+main.Draggable = true
+Instance.new("UICorner", main).CornerRadius = UDim.new(0,20)
+
+-- ===== หัวข้อ =====
+local title = Instance.new("TextLabel", main)
+title.Size = UDim2.new(1, 0, 0, 70)
+title.BackgroundColor3 = Color3.fromRGB(28,28,28)
+title.Text = "🔫 Unnamed | Da Hood"
+title.TextColor3 = Color3.new(1,1,1)
+title.Font = Enum.Font.GothamBold
+title.TextSize = 28
+title.BorderSizePixel = 0
+Instance.new("UICorner", title).CornerRadius = UDim.new(0,20)
+
+-- ===== ปุ่มแท็บ =====
+local function TabBtn(txt, x)
+local b = Instance.new("TextButton", main)
+b.Size = UDim2.new(0, 125, 0, 50)
+b.Position = UDim2.new(0, x, 0, 85)
+b.BackgroundColor3 = Color3.fromRGB(55,55,55)
+b.Text = txt
+b.TextColor3 = Color3.new(1,1,1)
+b.Font = Enum.Font.GothamBold
+b.TextSize = 20
+b.BorderSizePixel = 0
+Instance.new("UICorner", b).CornerRadius = UDim.new(0,14)
+return b
+end
+
+local tabCombat = TabBtn("⚔️ Combat", 10)
+local tabPlayer = TabBtn("👤 ผู้เล่น", 145)
+local tabWarp   = TabBtn("🗺️ วาป", 280)
+local tabSet    = TabBtn("⚙️ ตั้งค่า", 415)
+
+-- ===== เฟรมแท็บ =====
+local function TabFrame()
+local f = Instance.new("Frame", main)
+f.Size = UDim2.new(1, -20, 0, 350)
+f.Position = UDim2.new(0, 10, 0, 150)
+f.BackgroundColor3 = Color3.fromRGB(24,24,24)
+f.BorderSizePixel = 0
+f.Visible = false
+Instance.new("UICorner", f).CornerRadius = UDim.new(0,18)
+return f
+end
+
+local combatF = TabFrame()
+local playerF = TabFrame()
+local warpF   = TabFrame()
+local setF    = TabFrame()
+combatF.Visible = true
+
+-- ===== ปุ่มใหญ่ =====
+local function Big(parent, txt, y)
+local b = Instance.new("TextButton", parent)
+b.Size = UDim2.new(0.9, 0, 0, 65)
+b.Position = UDim2.new(0.05, 0, 0, y)
+b.BackgroundColor3 = Color3.fromRGB(70,70,70)
+b.Text = txt
+b.TextColor3 = Color3.new(1,1,1)
+b.Font = Enum.Font.GothamBold
+b.TextSize = 22
+b.BorderSizePixel = 0
+Instance.new("UICorner", b).CornerRadius = UDim.new(0,16)
+return b
+end
+
+-- ===== Combat =====
+local aimbotBtn = Big(combatF, "🎯 Aimbot : ปิด", 20)
+local silentBtn = Big(combatF, "🤫 Silent Aim : ปิด", 100)
+
+aimbotBtn.MouseButton1Click:Connect(function()
+States.Aimbot = yes States.Aimbot
+aimbotBtn.Text = States.Aimbot and "🎯 Aimbot : เปิด" or "🎯 Aimbot : ปิด"
+-- ใส่ logic aimbot ตรงนี้
+end)
+
+silentBtn.MouseButton1Click:Connect(function()
+States.Silent = not States.Silent
+silentBtn.Text = States.Silent and "🤫 Silent Aim : เปิด" or "🤫 Silent Aim : ปิด"
+-- ใส่ logic silent aim ตรงนี้
+end)
+
+-- ===== ผู้เล่น =====
+local speedBtn = Big(playerF, "🏃 Speed Boost", 30)
+local jumpBtn  = Big(playerF, "🦘 Jump Boost", 110)
+
+speedBtn.MouseButton1Click:Connect(function()
+if player.Character and player.Character:FindFirstChild("Humanoid") then
+player.Character.Humanoid.WalkSpeed = 45
+end
+end)
+
+jumpBtn.MouseButton1Click:Connect(function()
+if player.Character and player.Character:FindFirstChild("Humanoid") then
+player.Character.Humanoid.JumpPower = 110
+end
+end)
+
+-- ===== วาป =====
+local bankBtn = Big(warpF, "🏦 วาปธนาคาร", 30)
+local adminBtn = Big(warpF, "🏙️ วาปเมืองหลัก", 110)
+
+bankBtn.MouseButton1Click:Connect(function()
+-- ใส่ CFrame วาปเอง
+end)
+
+adminBtn.MouseButton1Click:Connect(function()
+-- ใส่ CFrame วาปเอง
+end)
+
+-- ===== ตั้งค่า =====
+local closeBtn = Big(setF, "❌ ปิดเมนู", 30)
+closeBtn.MouseButton1Click:Connect(function()
+gui:Destroy()
+end)
+
+-- ===== สลับแท็บ =====
+local function Show(f)
+combatF.Visible = false
+playerF.Visible = false
+warpF.Visible = false
+setF.Visible = false
+f.Visible = true
+end
+
+tabCombat.MouseButton1Click:Connect(function() Show(combatF) end)
+tabPlayer.MouseButton1Click:Connect(function() Show(playerF) end)
+tabWarp.MouseButton1Click:Connect(function() Show(warpF) end)
+tabSet.MouseButton1Click:Connect(function() Show(setF) end)
